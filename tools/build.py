@@ -119,7 +119,6 @@ WORKS = [
         "stamp": "2026.10",
         "status": "運用中",
         "statement": "Gather. Build. Raid. Wipe.",
-        "tags": ["Java", "Paper", "Maven", "Minecraft", "データパック", "Python", "Bash", "systemd"],
     },
     {
         "id": "artemisia",
@@ -127,7 +126,6 @@ WORKS = [
         "stamp": "2026.10",
         "status": "公開中",
         "statement": "One window for plugin dev.",
-        "tags": ["デスクトップアプリ", "Windows", "macOS", "PowerNukkitX"],
     },
     {
         "id": "mc-account-switcher",
@@ -135,55 +133,34 @@ WORKS = [
         "stamp": "2026.08",
         "status": "公開中",
         "statement": "Switch accounts. Skip the sign-in.",
-        "tags": ["PowerShell", "Windows", "Inno Setup", "Minecraft 統合版"],
     },
 ]
 
 
 def hero() -> Svg:
-    s = Svg(440, "light")
-    s.text(X0, 60, "Ragazzo249", "display", 24, ls=-0.03)
-    s.text(X1, 58, "GitHub Profile", "bold", 13, ls=0.12, anchor="end", upper=True)
-    s.vlabel(164, "はじめに")
-    # 「Ragazzo249」の幅は文字サイズの約 5.55 倍。本文の幅(1096px)に収まる大きさにする
-    s.text(TX - 6, 300, "Ragazzo249", "display", 188, ls=-0.055)
-    s.text(TX, 376, LEAD, "body", 22, fill=s.t["sub"])
+    s = Svg(300, "light")
+    s.text(X0, 52, "GitHub Profile", "bold", 13, fill=s.t["sub"], ls=0.12, upper=True)
+    s.text(X1, 52, "ragazzo249.github.io ↗", "bold", 13, ls=0.12, anchor="end", upper=True)
+    s.vlabel(110, "はじめに")
+    s.text(TX - 5, 206, "Ragazzo249", "display", 150, ls=-0.055)
+    s.text(TX, 262, LEAD, "body", 20, fill=s.t["sub"])
     return s
 
 
-def works_head() -> Svg:
-    s = Svg(220, "light")
-    words = list(dict.fromkeys(w for work in WORKS for w in [work["title"], *work["tags"]]))
-    wall = " ".join(words * 3)
-    # 行ごとに始まりをずらして敷き詰める(はみ出した分は画像の外で切れる)
-    for i in range(3):
-        s.text(-20, 96 + i * 104, wall[i * 23 :], "display", 112, fill=s.t["wall"], ls=-0.05, upper=True)
-    s.vlabel(96, "作品")
-    s.text(TX - 4, 176, "Works", "display", 112, ls=-0.055)
-    s.text(X1, 176, f"{len(WORKS):02d} items", "bold", 13, fill=s.t["sub"], ls=0.12, anchor="end", upper=True)
-    return s
-
-
-def work_row(work: dict, last: bool) -> Svg:
+def work_row(work: dict, first: bool, last: bool) -> Svg:
     """作品 1 つを 1 行で。左に名前、右端に一言を置く"""
-    h = 150
+    h = 112
     s = Svg(h, "light")
+    if first:
+        s.vlabel(34, "作品")
     s.line(TX, 0.5, X1, 0.5, s.t["rule"])
     if last:
         s.line(TX, h - 0.5, X1, h - 0.5, s.t["rule"])
-    s.text(TX, 48, f"WORK_{work['stamp']}", "bold", 13, fill=s.t["sub"], ls=0.12)
-    s.text(TX + 150, 48, work["status"], "bold", 13, fill=s.t["sub"], ls=0.12)
-    s.text(X1, 56, "→", "display", 32, anchor="end")
-    s.text(TX - 3, 116, work["title"], "display", 64, ls=-0.055)
-    s.text(X1, 114, work["statement"], "bold", 20, fill=s.t["sub"], ls=-0.03, anchor="end")
-    return s
-
-
-def footer() -> Svg:
-    s = Svg(170, "dark")
-    s.vlabel(48, "ほかに")
-    s.text(TX, 62, "All works, details", "bold", 13, fill=s.t["sub"], ls=0.12, upper=True)
-    s.text(TX - 3, 126, "ragazzo249.github.io ↗", "display", 60, ls=-0.055)
+    s.text(TX, 38, f"WORK_{work['stamp']}", "bold", 12, fill=s.t["sub"], ls=0.12)
+    s.text(TX + 140, 38, work["status"], "bold", 12, fill=s.t["sub"], ls=0.12)
+    s.text(X1, 44, "→", "display", 28, anchor="end")
+    s.text(TX - 2, 88, work["title"], "display", 50, ls=-0.055)
+    s.text(X1, 86, work["statement"], "bold", 18, fill=s.t["sub"], ls=-0.03, anchor="end")
     return s
 
 
@@ -191,9 +168,9 @@ def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):
         old.unlink()
-    pages = {"hero": hero(), "works": works_head(), "footer": footer()}
+    pages = {"hero": hero()}
     for i, work in enumerate(WORKS):
-        pages[f"work-{work['id']}"] = work_row(work, i == len(WORKS) - 1)
+        pages[f"work-{work['id']}"] = work_row(work, i == 0, i == len(WORKS) - 1)
     for name, svg in pages.items():
         out = ASSETS / f"{name}.svg"
         out.write_text(svg.render(), encoding="utf-8", newline="\n")
