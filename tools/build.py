@@ -112,28 +112,6 @@ class Svg:
 
 LEAD = "Minecraft のサーバーやツール、ちょっとした実験など、作ったものを並べています。"
 
-ABOUT = {
-    "statement": "student",
-    "name": "Ragazzo249",
-    "role": "学生",
-    # 1 行は全角 27 文字ほどまで。空文字列は段落の区切り
-    "lines": [
-        "日本の何処かにいるRagazzoと申します。",
-        "IT系の専門学校に通っています。",
-        "Discord参加人数3000人規模のMinecraft",
-        "コミュニティの1運営として日々奮闘しております。",
-        "最近は音楽を聴いたり散歩したりするのが好きです。",
-        "",
-        "最近ではJavaを勉強中です。",
-        "PowerNukkiXのプラグインが読み書き",
-        "できるようになってきたような。。気がする",
-        "半個人製作プロジェクトとして",
-        "「よもぎレイダーズ」もやってます。(下で紹介)",
-        "",
-        "バイブコーダー卒業のためにちゃんと言語を覚えたい",
-    ],
-}
-
 WORKS = [
     {
         "id": "yomogi-raiders",
@@ -141,11 +119,6 @@ WORKS = [
         "stamp": "2026.10",
         "status": "運用中",
         "statement": "Gather. Build. Raid. Wipe.",
-        "summary": [
-            "ゲーム「Rust」の遊び方を Minecraft で再現する、Factions 型の",
-            "PvP サーバー。拠点の保護・レイド・資源の仕組みを、自作の",
-            "プラグインで作っています。",
-        ],
         "tags": ["Java", "Paper", "Maven", "Minecraft", "データパック", "Python", "Bash", "systemd"],
     },
     {
@@ -154,11 +127,6 @@ WORKS = [
         "stamp": "2026.10",
         "status": "公開中",
         "statement": "One window for plugin dev.",
-        "summary": [
-            "よもぎサーバー（PowerNukkitX）のプラグイン開発に使う",
-            "デスクトップアプリ。サーバーの起動、ビルド、git、ログ検索を",
-            "1 つの画面で扱える。",
-        ],
         "tags": ["デスクトップアプリ", "Windows", "macOS", "PowerNukkitX"],
     },
     {
@@ -167,92 +135,63 @@ WORKS = [
         "stamp": "2026.08",
         "status": "公開中",
         "statement": "Switch accounts. Skip the sign-in.",
-        "summary": [
-            "Minecraft 統合版（Windows）のアカウントを、ゲーム内で",
-            "サインアウトせずにクリック 1 回で切り替えるツール。",
-        ],
         "tags": ["PowerShell", "Windows", "Inno Setup", "Minecraft 統合版"],
     },
 ]
 
 
 def hero() -> Svg:
-    s = Svg(640, "light")
+    s = Svg(440, "light")
     s.text(X0, 60, "Ragazzo249", "display", 24, ls=-0.03)
     s.text(X1, 58, "GitHub Profile", "bold", 13, ls=0.12, anchor="end", upper=True)
-    s.vlabel(196, "はじめに")
+    s.vlabel(164, "はじめに")
     # 「Ragazzo249」の幅は文字サイズの約 5.55 倍。本文の幅(1096px)に収まる大きさにする
-    s.text(TX - 6, 340, "Ragazzo249", "display", 188, ls=-0.055)
-    s.text(TX - 6, 509, "Profile", "display", 188, ls=-0.055)
-    s.text(TX, 584, LEAD, "body", 22, fill=s.t["sub"])
-    return s
-
-
-def about() -> Svg:
-    lines = ABOUT["lines"]
-    rx = GUIDES[2] + 12
-    top = 196
-    h = top + 60 + sum(22 if ln == "" else 38 for ln in lines) + 70
-    s = Svg(h, "dark")
-    s.vlabel(110, "自己紹介")
-    s.text(TX - 4, 236, "About", "display", 140, ls=-0.055)
-    s.text(TX, 290, ABOUT["statement"], "bold", 28, fill=s.t["sub"], ls=-0.03)
-    s.text(rx, 140, ABOUT["name"], "mincho", 34, ls=0.06)
-    s.text(rx, 180, ABOUT["role"], "body", 16, fill=s.t["sub"])
-    y = top + 60
-    for ln in lines:
-        if ln == "":
-            y += 22
-            continue
-        s.text(rx, y, ln, "body", 19)
-        y += 38
+    s.text(TX - 6, 300, "Ragazzo249", "display", 188, ls=-0.055)
+    s.text(TX, 376, LEAD, "body", 22, fill=s.t["sub"])
     return s
 
 
 def works_head() -> Svg:
-    s = Svg(330, "light")
+    s = Svg(220, "light")
     words = list(dict.fromkeys(w for work in WORKS for w in [work["title"], *work["tags"]]))
     wall = " ".join(words * 3)
     # 行ごとに始まりをずらして敷き詰める(はみ出した分は画像の外で切れる)
-    for i in range(4):
-        s.text(-20, 104 + i * 118, wall[i * 23 :], "display", 128, fill=s.t["wall"], ls=-0.05, upper=True)
-    s.vlabel(150, "作品")
-    s.text(TX - 4, 250, "Works", "display", 140, ls=-0.055)
-    s.text(X1, 250, f"{len(WORKS):02d} items", "bold", 13, fill=s.t["sub"], ls=0.12, anchor="end", upper=True)
+    for i in range(3):
+        s.text(-20, 96 + i * 104, wall[i * 23 :], "display", 112, fill=s.t["wall"], ls=-0.05, upper=True)
+    s.vlabel(96, "作品")
+    s.text(TX - 4, 176, "Works", "display", 112, ls=-0.055)
+    s.text(X1, 176, f"{len(WORKS):02d} items", "bold", 13, fill=s.t["sub"], ls=0.12, anchor="end", upper=True)
     return s
 
 
 def work_row(work: dict, last: bool) -> Svg:
-    summary = work["summary"]
-    h = 300 + len(summary) * 36 + 30
+    """作品 1 つを 1 行で。左に名前、右端に一言を置く"""
+    h = 150
     s = Svg(h, "light")
     s.line(TX, 0.5, X1, 0.5, s.t["rule"])
     if last:
         s.line(TX, h - 0.5, X1, h - 0.5, s.t["rule"])
-    s.text(TX, 72, f"WORK_{work['stamp']}", "bold", 13, fill=s.t["sub"], ls=0.12)
-    s.text(TX + 150, 72, work["status"], "bold", 13, fill=s.t["sub"], ls=0.12)
-    s.text(X1, 88, "→", "display", 44, anchor="end")
-    s.text(TX - 4, 186, work["title"], "display", 104, ls=-0.055)
-    s.text(TX, 240, work["statement"], "bold", 26, fill=s.t["sub"], ls=-0.03)
-    y = 296
-    for ln in summary:
-        s.text(TX, y, ln, "mincho", 18, ls=0.06)
-        y += 36
-    s.text(TX, y + 14, "    ".join(work["tags"]), "bold", 13, fill=s.t["sub"], ls=0.12, upper=True)
+    s.text(TX, 48, f"WORK_{work['stamp']}", "bold", 13, fill=s.t["sub"], ls=0.12)
+    s.text(TX + 150, 48, work["status"], "bold", 13, fill=s.t["sub"], ls=0.12)
+    s.text(X1, 56, "→", "display", 32, anchor="end")
+    s.text(TX - 3, 116, work["title"], "display", 64, ls=-0.055)
+    s.text(X1, 114, work["statement"], "bold", 20, fill=s.t["sub"], ls=-0.03, anchor="end")
     return s
 
 
 def footer() -> Svg:
-    s = Svg(260, "dark")
-    s.vlabel(70, "ほかに")
-    s.text(TX, 96, "All works, details", "bold", 13, fill=s.t["sub"], ls=0.12, upper=True)
-    s.text(TX - 4, 186, "ragazzo249.github.io ↗", "display", 84, ls=-0.055)
+    s = Svg(170, "dark")
+    s.vlabel(48, "ほかに")
+    s.text(TX, 62, "All works, details", "bold", 13, fill=s.t["sub"], ls=0.12, upper=True)
+    s.text(TX - 3, 126, "ragazzo249.github.io ↗", "display", 60, ls=-0.055)
     return s
 
 
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
-    pages = {"hero": hero(), "about": about(), "works": works_head(), "footer": footer()}
+    for old in ASSETS.glob("*.svg"):
+        old.unlink()
+    pages = {"hero": hero(), "works": works_head(), "footer": footer()}
     for i, work in enumerate(WORKS):
         pages[f"work-{work['id']}"] = work_row(work, i == len(WORKS) - 1)
     for name, svg in pages.items():
