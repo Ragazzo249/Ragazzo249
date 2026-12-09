@@ -1,22 +1,2 @@
-<div align="center">
-
-<h1>Ragazzo249</h1>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=26&duration=2400&pause=700&color=F5F5F5&center=true&vCenter=true&width=820&lines=Minecraft+BE+server+admin;Plugin+developer;Tool+%26+video+maker">
-  <img alt="Typing intro" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=26&duration=2400&pause=700&color=111111&center=true&vCenter=true&width=820&lines=Minecraft+BE+server+admin;Plugin+developer;Tool+%26+video+maker">
-</picture>
-
-<br>
-<img alt="Theme" src="https://img.shields.io/badge/theme-monochrome-f5f5f5?style=for-the-badge&labelColor=111111">
-<a href="https://ragazzo249.github.io/"><img alt="Works" src="https://img.shields.io/badge/works-ragazzo249.github.io-f5f5f5?style=for-the-badge&labelColor=111111"></a>
-
-</div>
-
-<br>
-
-<div align="center">
-
-<sub><strong>Black &amp; white</strong> powered profile. Plugins, tools, and short videos.</sub>
-
-</div>
+<!-- 画像は tools/build.py で作る。文言を変えるときは build.py を直して再生成する -->
+<a href="https://ragazzo249.github.io/"><img align="top" src="assets/hero.svg" width="100%" alt="Ragazzo249 Profile。Minecraft のサーバーやツール、ちょっとした実験など、作ったものを並べています。"></a><img align="top" src="assets/about.svg" width="100%" alt="About。IT系の専門学校に通う学生。3000人規模の Minecraft コミュニティの運営をしながら、Java を勉強中。"><img align="top" src="assets/works.svg" width="100%" alt="Works 03 items"><a href="https://ragazzo249.github.io/works/yomogi-raiders/"><img align="top" src="assets/work-yomogi-raiders.svg" width="100%" alt="YOMOGi-raiders。ゲーム「Rust」の遊び方を Minecraft で再現する、Factions 型の PvP サーバー。"></a><a href="https://ragazzo249.github.io/works/artemisia/"><img align="top" src="assets/work-artemisia.svg" width="100%" alt="Artemisia。よもぎサーバーのプラグイン開発に使うデスクトップアプリ。"></a><a href="https://ragazzo249.github.io/works/mc-account-switcher/"><img align="top" src="assets/work-mc-account-switcher.svg" width="100%" alt="mc-account-switcher。Minecraft 統合版のアカウントをサインアウトせずに切り替えるツール。"></a><a href="https://ragazzo249.github.io/"><img align="top" src="assets/footer.svg" width="100%" alt="ragazzo249.github.io"></a>
